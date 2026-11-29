@@ -1,10 +1,486 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Meu Site</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alysson Guimarães — Data Scientist &amp; AI Engineer</title>
+  <meta name="description" content="Alysson Guimarães — Data Scientist • AI Engineer • Research Engineer • Applied Research" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fcfcfa;
+      --surface: #f6f6f3;
+      --text: #18181b;
+      --muted: #64646b;
+      --border: #e6e6e1;
+      --accent: #1d4ed8;
+      --dot-inactive: #d4d4ce;
+      --font-serif: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px 88px;
+    }
+
+    /* Carousel Slides */
+    .slide {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide {
+        animation: none;
+      }
+    }
+
+    /* Hero / Home Slide */
+    .hero {
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .hero-avatar {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(2.1rem, 4.5vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-roles {
+      font-size: 15px;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+      margin-bottom: 24px;
+    }
+
+    .meta-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .meta-links span {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .meta-links span:not(:last-child)::after {
+      content: "•";
+      margin-left: 14px;
+      color: var(--dot-inactive);
+    }
+
+    /* Content Slides */
+    h2 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 1.6rem;
+      letter-spacing: -0.015em;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .about-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .about-list strong {
+      font-weight: 600;
+    }
+
+    .entry {
+      margin-bottom: 26px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      margin-bottom: 4px;
+    }
+
+    .entry-title {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .entry-date {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .entry-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .entry-bullets {
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 15px;
+      color: #27272a;
+    }
+
+    .sub-group {
+      margin-top: 14px;
+    }
+
+    .sub-group-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .skills-grid {
+      display: grid;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .skills-grid p strong {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .pub-list {
+      padding-left: 18px;
+      display: grid;
+      gap: 12px;
+      font-size: 15px;
+    }
+
+    .talk-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      font-size: 15px;
+    }
+
+    .talk-list li::before {
+      content: "— ";
+      color: var(--muted);
+    }
+
+    /* Dot Navigation (Carousel Controls) */
+    .dot-nav {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      background: rgba(252, 252, 250, 0.92);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      z-index: 50;
+    }
+
+    .dot-nav button {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--dot-inactive);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .dot-nav button:hover,
+    .dot-nav button.active {
+      background-color: var(--accent);
+      transform: scale(1.35);
+    }
+
+    .dot-nav button::before {
+      content: attr(data-label);
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .dot-nav button:hover::before {
+      opacity: 1;
+    }
+
+    @media (max-width: 640px) {
+      .dot-nav button::before {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>Olá, mundo!</h1>
+  <main class="stage">
+    <!-- Slide 0: Home / Center -->
+    <section class="slide active hero" data-slide="0" aria-label="Home">
+      <img class="hero-avatar" src="assets/luffy-icon.jpg" alt="Alysson Guimarães" />
+      <h1>Alysson Guimarães</h1>
+      <p class="hero-roles">Data Scientist • AI Engineer • Research Engineer • Applied Research</p>
+      <div class="meta-links">
+        <span>Brazil</span>
+        <span><a href="mailto:alyssonalk@gmail.com">alyssonalk@gmail.com</a></span>
+        <span><a href="https://linkedin.com/in/guimaraesalysson/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+        <span><a href="https://github.com/k3ybladewielder/" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+      </div>
+    </section>
+
+    <!-- Slide 1: About Me -->
+    <section class="slide" data-slide="1" aria-label="About Me">
+      <h2>About Me</h2>
+      <ul class="about-list">
+        <li><strong>+5 years of experience</strong> building data-driven and AI-powered systems.</li>
+        <li><strong>Data Scientist:</strong> End-to-end data lifecycle across civil construction, retail (food and apparel), and agriculture—delivering forecasting, clustering, classification, NLP, and GenAI projects.</li>
+        <li><strong>AI Engineer:</strong> Designing, architecting, and implementing AI applications and AI agents on AWS and GCP.</li>
+        <li><strong>Agentic Software Engineer:</strong> Orchestrating, supervising, and validating autonomous or semi-autonomous AI agents for software development tasks.</li>
+        <li><strong>Researcher:</strong> AI, LLMs, and NLP applied to healthcare, medical, and biomedical domains (Text Summarization, NER), with interests in Optimization and Formal Methods.</li>
+      </ul>
+    </section>
+
+    <!-- Slide 2: Experience -->
+    <section class="slide" data-slide="2" aria-label="Experience">
+      <h2>Experience</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Hotmart — Senior Data Scientist</span>
+          <span class="entry-date">Oct 2025 – Present (Remote)</span>
+        </div>
+        <div class="entry-subtitle">Belo Horizonte, MG, Brazil · AI-based sales agents</div>
+        <ul class="entry-bullets">
+          <li>Maintained and scaled an automated sales recovery system managing 200,000+ leads and 1.5M+ messages/month, consistently recovering 8-figure BRL (7-figure USD) monthly.</li>
+          <li>Optimized system prompts via targeted prompt engineering, driving a 20% increase in recovered revenue.</li>
+          <li>Designed and deployed an offline LLM evaluation framework (LLM Eval) with statistical validation, plus centralized gateway observability using LiteLLM and Langfuse.</li>
+          <li>Built an online evaluation framework for production multi-turn agents analyzing trajectories, tool usage, and task completion with statistical sampling.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">GAVB Consulting — Data Scientist</span>
+          <span class="entry-date">Aug 2021 – Oct 2025 (Remote)</span>
+        </div>
+        <div class="entry-subtitle">Canoas, RS, Brazil</div>
+
+        <div class="sub-group">
+          <div class="sub-group-title">Obramax (Civil Construction Retail)</div>
+          <ul class="entry-bullets">
+            <li>Built a RAG framework for attribute extraction (Pydantic, LangChain, Gemini, Parquet), cutting budget cost by 81% (R$2.50 to R$0.48) and processing time by 66.6%.</li>
+            <li>Created a hybrid symbolic AI + LLM approach for quantity detection, raising accuracy across main categories (e.g., 16%→90%, 36%→96%, 17%→90%).</li>
+            <li>Implemented page-by-page PDF extraction with PyPDF and GPT-4o mini, improving description accuracy from 12.56% to 66.66%.</li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <div class="sub-group-title">GPA (Food Retail) &amp; BASF (Agricultural Chemical)</div>
+          <ul class="entry-bullets">
+            <li><strong>GPA:</strong> Replaced 20,184 per-SKU models with 1,136 global AutoARIMA models via quantile clustering (-94.37% models, 5-min runtime, MAPE &lt; 20% in 96% of predictions).</li>
+            <li><strong>BASF:</strong> Automated sentiment analysis and topic modeling for consumer interviews, reducing manual analysis time by ~60%, and contributed to 10-year strategic forecasting.</li>
+            <li><strong>Internal POCs:</strong> Developed LLM-based sales assistants and property purchase propensity models (CatBoost, k-modes, statsmodels).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Education -->
+    <section class="slide" data-slide="3" aria-label="Education">
+      <h2>Education</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Universidade Federal de Sergipe (UFS)</span>
+          <span class="entry-date">2024 – 2026</span>
+        </div>
+        <div class="entry-subtitle">Master in Computer Science · Advisor: Methanias Colaço Junior</div>
+        <p style="font-size: 14px; color: var(--muted);">Algorithms · Scientific Research · Bioinspired Algorithms · Optimization · Applied Mathematics · NLP</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Universidade Tiradentes (UNIT)</span>
+          <span class="entry-date">2019 – 2020</span>
+        </div>
+        <div class="entry-subtitle">MBA in Business Management and Competitive Intelligence · GPA: 3.64/4</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Faculdade São Luís de França (FSLF)</span>
+          <span class="entry-date">2015 – 2019</span>
+        </div>
+        <div class="entry-subtitle">Bachelor in Business Administration · GPA: 3.36/4</div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Skills -->
+    <section class="slide" data-slide="4" aria-label="Skills">
+      <h2>Skills &amp; Technologies</h2>
+      <div class="skills-grid">
+        <p><strong>Programming:</strong> Python, SQL, PySpark, Spark, Scala, TypeScript, JavaScript, Bend, TLA+, HTML5, CSS3.</p>
+        <p><strong>ML &amp; Deep Learning:</strong> Scikit-learn, PyTorch, TensorFlow, XGBoost, CatBoost, Pandas, NumPy, Polars, NLP, Time Series.</p>
+        <p><strong>GenAI &amp; Agents:</strong> LLMs, RAG, AI Agents, MCP, LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen, Hugging Face, Prompt Engineering.</p>
+        <p><strong>Data &amp; Cloud:</strong> BigQuery, Snowflake, PostgreSQL, Supabase, Pinecone, FAISS, Qdrant, Chroma, AWS (SageMaker, Bedrock), GCP (Vertex AI), Azure.</p>
+        <p><strong>Engineering &amp; MLOps:</strong> Next.js, React, Node.js, Bun, FastAPI, Docker, Kubernetes, Airflow, MLflow, dbt, Terraform, Kafka, CI/CD, TLA+/Bend.</p>
+        <p><strong>Optimization &amp; BI:</strong> A/B Testing, SciPy, Statsmodels, Pyomo, Gurobi, CPLEX, OR-Tools, Optuna, Tableau, Power BI, Looker.</p>
+        <p><strong>Languages:</strong> Portuguese (Native), English (B2), Spanish (A1).</p>
+      </div>
+    </section>
+
+    <!-- Slide 5: Publications -->
+    <section class="slide" data-slide="5" aria-label="Publications">
+      <h2>Publications &amp; Scientific Work</h2>
+      <ol class="pub-list">
+        <li>A. Guimarães, M. Colaço Junior. <em>A Generic Extractive Multi-document Text Summarization Method Using Memetic Algorithm and Combinatorial Optimization.</em> SBSI’26, 2026. <a href="https://doi.org/10.5753/sbsi.2026.248295" target="_blank" rel="noopener noreferrer">DOI</a></li>
+        <li>A. Guimarães, M. Colaço Junior. <em>Experimental Evaluation of Machine Learning Algorithms for Classifying Health-Related News with Indications of Irregularity.</em> SBSI’26, 2026. <a href="https://doi.org/10.5753/sbsi.2026.248366" target="_blank" rel="noopener noreferrer">DOI</a></li>
+        <li>A. Guimarães, et al. <em>Experimental Evaluation of Topic Modeling Methods for Categorizing Irregularities in Health-related news.</em> PROPOR’26, ISBN 979-8-89176-387-6, 2026.</li>
+        <li>A. Guimarães, et al. <em>Small Language Models Applied in Text Summarization Task of Health-Related News to Improve Public Health Audit: An Experimental Case Study.</em> Frontiers in AI, 2026. <a href="https://doi.org/10.3389/frai.2026.1708993" target="_blank" rel="noopener noreferrer">DOI</a></li>
+        <li>A. Guimarães, M. Colaço Junior. <em>A Systematic Mapping on Text Summarization Methods Applied in Health Domain.</em> Preprint, SSRN 6221778, 2025.</li>
+      </ol>
+    </section>
+
+    <!-- Slide 6: Invited Talks -->
+    <section class="slide" data-slide="6" aria-label="Invited Talks">
+      <h2>Invited Talks</h2>
+      <ul class="talk-list">
+        <li>Introduction to Decision Theory — GAVB (In Company)</li>
+        <li>NLP with Classification and Vector Spaces — Data Science &amp; Engineering Community (DSE, YouTube)</li>
+        <li>Bio-inspired Algorithms — GAVB (In Company)</li>
+        <li>Introduction to Memetic Algorithms — Data Science &amp; Engineering Community (DSE, YouTube)</li>
+      </ul>
+    </section>
+  </main>
+
+  <nav class="dot-nav" aria-label="Section navigation">
+    <button type="button" data-target="0" data-label="Home" aria-label="Home" class="active"></button>
+    <button type="button" data-target="1" data-label="About Me" aria-label="About Me"></button>
+    <button type="button" data-target="2" data-label="Experience" aria-label="Experience"></button>
+    <button type="button" data-target="3" data-label="Education" aria-label="Education"></button>
+    <button type="button" data-target="4" data-label="Skills" aria-label="Skills"></button>
+    <button type="button" data-target="5" data-label="Publications" aria-label="Publications"></button>
+    <button type="button" data-target="6" data-label="Invited Talks" aria-label="Invited Talks"></button>
+  </nav>
+
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    const dots = document.querySelectorAll(".dot-nav button");
+    let current = 0;
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      current = index;
+      slides.forEach((s, i) => s.classList.toggle("active", i === current));
+      dots.forEach((d, i) => d.classList.toggle("active", i === current));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        goToSlide(Number(dot.dataset.target));
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") goToSlide(current + 1);
+      if (e.key === "ArrowLeft") goToSlide(current - 1);
+    });
+  </script>
 </body>
 </html>
