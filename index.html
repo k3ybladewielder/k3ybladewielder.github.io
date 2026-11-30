@@ -342,40 +342,62 @@
 
       <div class="entry">
         <div class="entry-header">
-          <span class="entry-title">Hotmart — Senior Data Scientist</span>
+          <span class="entry-title">Hotmart — Belo Horizonte, MG, Brazil</span>
           <span class="entry-date">Oct 2025 – Present (Remote)</span>
         </div>
-        <div class="entry-subtitle">Belo Horizonte, MG, Brazil · AI-based sales agents</div>
-        <ul class="entry-bullets">
-          <li>Maintained and scaled an automated sales recovery system managing 200,000+ leads and 1.5M+ messages/month, consistently recovering 8-figure BRL (7-figure USD) monthly.</li>
-          <li>Optimized system prompts via targeted prompt engineering, driving a 20% increase in recovered revenue.</li>
-          <li>Designed and deployed an offline LLM evaluation framework (LLM Eval) with statistical validation, plus centralized gateway observability using LiteLLM and Langfuse.</li>
-          <li>Built an online evaluation framework for production multi-turn agents analyzing trajectories, tool usage, and task completion with statistical sampling.</li>
-        </ul>
+        <div class="entry-subtitle">Senior Data Scientist</div>
+
+        <div class="sub-group">
+          <div class="sub-group-title">AI-based sales agents</div>
+          <ul class="entry-bullets">
+            <li><strong>Problem:</strong> High cart abandonment and lead drop-off rates were leaving substantial revenue unrealized at scale. <strong>Solution:</strong> Maintained and scaled an automated sales recovery system managing over <strong>200,000 leads</strong> and processing more than <strong>one and a half million (1.5M) messages</strong> per month. <strong>Outcome:</strong> Consistently recovered <strong>8-figure amounts</strong> in BRL (<strong>7-figure amounts</strong> in USD) on a monthly basis.</li>
+            <li><strong>Problem:</strong> Suboptimal model prompting led to lower lead conversion and missed recovery opportunities. <strong>Solution:</strong> Iterated and optimized system prompts through targeted prompt engineering. <strong>Outcome:</strong> Drove a <strong>20% increase in recovered revenue</strong>.</li>
+            <li><strong>Problem:</strong> LLM outputs lacked standardized quality metrics, making reliable iterations and deployments difficult. <strong>Solution:</strong> Designed, developed, and deployed an offline LLM evaluation framework (LLM Eval). <strong>Outcome:</strong> Enabled objective model assessments and validated system performance using rigorous <strong>statistical analysis</strong>.</li>
+            <li><strong>Problem:</strong> Fragmented LLM provider usage created cost blind spots and hindered operational observability. <strong>Solution:</strong> Centralized gateway tracking and monitoring infrastructure using LiteLLM and Langfuse. <strong>Outcome:</strong> Established real-time visibility into usage metrics, latency, and operational expenses across models.</li>
+            <li><strong>Problem:</strong> Production agents lacked multi-turn monitoring, making real-world failures, tool misuse, and ongoing inference expenses hard to quantify. <strong>Solution:</strong> Designed an online evaluation framework analyzing trajectories, tool usage, task completion, and multi-turn flows, backed by statistically sound sampling methodologies. <strong>Outcome:</strong> Provided clear daily, weekly, and monthly cost projections alongside real-time behavioral visibility without incurring excessive evaluation overhead.</li>
+          </ul>
+        </div>
       </div>
 
       <div class="entry">
         <div class="entry-header">
-          <span class="entry-title">GAVB Consulting — Data Scientist</span>
+          <span class="entry-title">GAVB Consulting — Canoas, RS, Brazil</span>
           <span class="entry-date">Aug 2021 – Oct 2025 (Remote)</span>
         </div>
-        <div class="entry-subtitle">Canoas, RS, Brazil</div>
+        <div class="entry-subtitle">Data Scientist</div>
 
         <div class="sub-group">
-          <div class="sub-group-title">Obramax (Civil Construction Retail)</div>
+          <div class="sub-group-title">Outsourced in Obramax - a Civil Construction retail client:</div>
           <ul class="entry-bullets">
-            <li>Built a RAG framework for attribute extraction (Pydantic, LangChain, Gemini, Parquet), cutting budget cost by 81% (R$2.50 to R$0.48) and processing time by 66.6%.</li>
-            <li>Created a hybrid symbolic AI + LLM approach for quantity detection, raising accuracy across main categories (e.g., 16%→90%, 36%→96%, 17%→90%).</li>
-            <li>Implemented page-by-page PDF extraction with PyPDF and GPT-4o mini, improving description accuracy from 12.56% to 66.66%.</li>
+            <li><strong>Problem:</strong> High costs with using generative AI for information extraction. <strong>Solution:</strong> Preprocessing and prior storage of all attributes using a RAG framework for attributes extraciton (technologies: pydantic parsers, langchain, gemini models), persisting them in a parquet file. <strong>Outcome:</strong> Cost reduction per budget from R$2.50 to R$0.48 (-81%) and time reduction from ~20s to ~6.68s (-66.6%). And reduction of quote processing time from ~3.12min to ~40s (-79%) and from ~13s to ~6s (-53.8%) per product.</li>
+            <li><strong>Problem:</strong> Low accuracy in the detection of quantities (units) in customer orders. <strong>Solution:</strong> Based on the order description (in weight or footage) compared to the product description, decision rules are applied to identify quantities (Ex. 150kg of product A → 2 units of A of 100kg) with a hybrid approach using symbolic AI and LLM. The generative part with LLM is responsible for extracting numerical attributes and classification, and the symbolic part is responsible for calculations. <strong>Outcome:</strong> I improved the accuracy of the four main categories from 16% to 90%, 36% to 96%, 17% to 90%, 85% to 98%.</li>
+            <li><strong>Problem:</strong> Low accuracy in information extraction relative to products and quantities in PDF files. <strong>Solution:</strong> Using Pypdf and LLMs like GPT-4o mini, I designed, analyzed, and implemented a RAG framework to extract the necessary content page by page. <strong>Outcome:</strong> I improved the performance from 12.56% to 66.66% in correct descriptions and from 44% to 60.38% in product quantities for an e-commerce.</li>
+            <li>Benchmarking between LLMS for generating budgets.</li>
+            <li>Statistical analyses to assess the impact of implemented AI-based systems, verifying the effects correlated to use and causal impact.</li>
           </ul>
         </div>
 
         <div class="sub-group">
-          <div class="sub-group-title">GPA (Food Retail) &amp; BASF (Agricultural Chemical)</div>
+          <div class="sub-group-title">Proof of Concept in GPA - a South American food retail group:</div>
           <ul class="entry-bullets">
-            <li><strong>GPA:</strong> Replaced 20,184 per-SKU models with 1,136 global AutoARIMA models via quantile clustering (-94.37% models, 5-min runtime, MAPE &lt; 20% in 96% of predictions).</li>
-            <li><strong>BASF:</strong> Automated sentiment analysis and topic modeling for consumer interviews, reducing manual analysis time by ~60%, and contributed to 10-year strategic forecasting.</li>
-            <li><strong>Internal POCs:</strong> Developed LLM-based sales assistants and property purchase propensity models (CatBoost, k-modes, statsmodels).</li>
+            <li><strong>Problem:</strong> The client used a model per SKU to forecast the sales, but when expanding to 12 more stores with ~20184 SKUs each, the number of models would grow exponentially, making management and use of the models impractical. <strong>Solution:</strong> I created a global model using AutoArima, which predicts sales of groups of SKUs through quantile clustering to discretize sales volume. <strong>Outcome:</strong> I reduced from 20184 to 1136, a reduction of 94.37% with an execution time of only 5 minutes and maintaining the following metrics: MAPE &lt; 20% in 96% of the predictions, MAPE &lt; 10% in 92% of the predictions and MAPE &lt; 5% in 82% of the predictions.</li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <div class="sub-group-title">Outsourced in BASF - a multinational chemical industry in the agricultural sector:</div>
+          <ul class="entry-bullets">
+            <li><strong>Problem:</strong> Analyzing the content of consumer interviews was a manual, time-consuming, highly subjective process that required +10 professionals, taking approximately one month to complete. <strong>Solution:</strong> I Developed of a product for sentiment analysis and topic modeling in interviewees' statements, detecting the main problems/demands reported. <strong>Outcome:</strong> Just considering the number of hours of the manual process with +10 people, when compared to the execution time of the framework, I reduced the analysis time by approximately 60%.</li>
+            <li>Work on a forecasting project, assisting in the development of the algorithm and generation of results, in which they supported the company's strategic planning for the next 10 years.</li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <div class="sub-group-title">Internal Proof of Concepts:</div>
+          <ul class="entry-bullets">
+            <li>Development of a Proof of Concept (POC) for a sales assistant based on LLMs. The assistant interacted with the consumer, indicating products based on preferences and explaining how the product was suitable for the customer, linking to the product in ecommerce.</li>
+            <li><strong>Problem:</strong> In the civil construction sector, serving all customers (leads) is a time-consuming process, aggravated by the lack of resources such as available real estate agents, limited working hours, and high volume of leads. <strong>Solution:</strong> I developed a property purchase propensity detection algorithm to prioritize leads that are more likely to purchase, while those with a low propensity would return to the sales funnel and receive more information about the property of interest. <strong>Outcome:</strong> Potential for revenue growth, through customer prioritization, given limited resources.</li>
+            <li>Applied machine learning for regression, classification, and clustering using algorithms like linear regression (statsmodels), CatBoost, and k-modes.</li>
           </ul>
         </div>
       </div>
